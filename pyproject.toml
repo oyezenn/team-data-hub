@@ -1,0 +1,49 @@
+[project]
+name = "team-data-hub"
+version = "0.1.0"
+description = "Team Data Hub - A single-developer web app for tracking team metrics"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "DTZ", # flake8-datetimez
+    "RUF", # ruff-specific rules
+    "SIM", # flake8-simplify
+]
+ignore = [
+    "B008",  # Do not perform function call in parameter defaults (FastAPI Depends pattern)
+    "UP017", # datetime.UTC alias (optional, style preference)
+    "F841",  # Unused variable (common in test fixtures)
+    "E501",  # Line too long (black handles formatting)
+    "DTZ001", # datetime without tzinfo (test fixtures)
+    "DTZ005", # datetime.now() without tz (test fixtures)
+    "B904",  # raise from err (style preference)
+    "SIM102", # nested if (style preference)
+    "SIM117", # nested with (style preference)
+    "I001",  # import sorting (black handles)
+    "RUF059", # unused unpacked variable (test fixtures)
+]
+per-file-ignores = { "tests/*" = ["S101", "DTZ003", "DTZ005", "RUF059", "F841", "E501", "DTZ001", "SIM117", "I001"] }
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = true
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"

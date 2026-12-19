@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg-primary: #0a0a0b;
+    --color-bg-secondary: #131314;
+    --color-bg-tertiary: #1a1a1b;
+    --color-fg-primary: #fafafa;
+    --color-fg-secondary: #d4d4d8;
+    --color-fg-muted: #71717a;
+    --color-border-primary: #27272a;
+    --color-border-secondary: #3f3f46;
+    --color-accent-primary: #22c55e;
+    --color-accent-primary-hover: #16a34a;
+    --color-accent-warning: #f59e0b;
+    --color-accent-danger: #ef4444;
+    --color-accent-info: #3b82f6;
+  }
+
+  * {
+    @apply border-border-primary;
+  }
+
+  body {
+    @apply bg-bg-primary text-fg-primary font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    @apply bg-accent-primary/30 text-fg-primary;
+  }
+
+  ::-webkit-scrollbar {
+    @apply w-2 h-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border-secondary rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-fg-muted/50;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent-primary text-bg-primary focus-visible:ring-accent-primary;
+    background-color: var(--color-accent-primary);
+  }
+  .btn-primary:hover {
+    background-color: var(--color-accent-primary-hover);
+  }
+
+  .btn-secondary {
+    @apply btn bg-bg-tertiary text-fg-primary border border-border-primary hover:bg-border-primary hover:border-border-secondary focus-visible:ring-border-secondary;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-fg-secondary hover:bg-bg-tertiary hover:text-fg-primary focus-visible:ring-border-secondary;
+  }
+
+  .btn-danger {
+    @apply btn bg-accent-danger/20 text-accent-danger border border-accent-danger/30 hover:bg-accent-danger/30 focus-visible:ring-accent-danger;
+  }
+
+  .input {
+    @apply w-full px-3 py-2 bg-bg-secondary border border-border-primary rounded-lg text-fg-primary placeholder-fg-muted focus:outline-none focus:ring-2 focus:ring-accent-primary focus:border-transparent transition-all duration-150;
+  }
+
+  .card {
+    @apply bg-bg-secondary border border-border-primary rounded-xl p-6 shadow-card transition-shadow duration-200 hover:shadow-card-hover;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-admin {
+    @apply badge bg-accent-danger/20 text-accent-danger border border-accent-danger/30;
+  }
+
+  .badge-manager {
+    @apply badge bg-accent-warning/20 text-accent-warning border border-accent-warning/30;
+  }
+
+  .badge-member {
+    @apply badge bg-accent-info/20 text-accent-info border border-accent-info/30;
+  }
+
+  .badge-success {
+    @apply badge bg-accent-primary/20 text-accent-primary border border-accent-primary/30;
+  }
+
+  .badge-error {
+    @apply badge bg-accent-danger/20 text-accent-danger border border-accent-danger/30;
+  }
+
+  .badge-pending {
+    @apply badge bg-accent-warning/20 text-accent-warning border border-accent-warning/30;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-slide-in {
+    animation: slideIn 0.3s ease-out;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
